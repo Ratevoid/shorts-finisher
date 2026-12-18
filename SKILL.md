@@ -37,3 +37,8 @@ The CLI prints a measured report (resolution, loudness before → after in LUFS,
 - Output defaults to `<input>.shorts.mp4` plus `<input>.cover.jpg` next to the input.
 - A 10s clip takes ~40s on CPU (two loudness measurement passes + encode). Warn the user for long inputs.
 - Do not re-run on an already-processed `.shorts.mp4` unless asked; loudness/captions would double-apply.
+
+## v0.2 flags
+- `--hook` Hook Finder: best 3s by motion+audio energy, energy sparkline, cover from peak. Use by default and report the hook line.
+- `--style karaoke|hormozi|neon|minimal` caption preset. Default hormozi for Shorts/TikTok, karaoke otherwise.
+- `--compare` emit shareable before/after GIF next to output.
