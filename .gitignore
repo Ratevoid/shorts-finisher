@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+demo/*.mp4
+demo/*.jpg
+*.shorts.mp4
+*.cover.jpg
