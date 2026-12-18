@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ShortsForge - one-command finishing for AI-generated short videos."""
+"""ShortsFinisher - one-command finishing for AI-generated short videos."""
 
 from __future__ import annotations
 
@@ -449,7 +449,7 @@ def extract_cover(ffmpeg: str, video: Path, cover_path: Path, duration: float) -
 
 def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(
-        prog="shortsforge",
+        prog="shorts-finisher",
         description="One-command finishing for AI-generated short videos.",
     )
     p.add_argument("input", type=Path, help="Input video file")
@@ -480,19 +480,19 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     input_path: Path = args.input
     if not input_path.exists():
-        print(f"shortsforge: input not found: {input_path}", file=sys.stderr)
+        print(f"shorts-finisher: input not found: {input_path}", file=sys.stderr)
         return 2
 
     try:
         ffmpeg, ffprobe = _require_binaries()
     except FatalError as exc:
-        print(f"shortsforge: {exc}", file=sys.stderr)
+        print(f"shorts-finisher: {exc}", file=sys.stderr)
         return exc.exit_code
 
     try:
         in_info = probe(input_path, ffprobe)
     except FatalError as exc:
-        print(f"shortsforge: {exc}", file=sys.stderr)
+        print(f"shorts-finisher: {exc}", file=sys.stderr)
         return exc.exit_code
 
     # Defaults
@@ -517,7 +517,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         subs_note = "skipped (--no-subs)"
     elif args.srt is not None:
         if not args.srt.exists():
-            print(f"shortsforge: SRt not found: {args.srt}", file=sys.stderr)
+            print(f"shorts-finisher: SRt not found: {args.srt}", file=sys.stderr)
             return 2
         cues = parse_srt(args.srt)
         words = split_words_evenly(cues)
@@ -555,13 +555,13 @@ def main(argv: Optional[List[str]] = None) -> int:
         try:
             measured = measure_loudness(input_path, ffmpeg)
         except FatalError as exc:
-            print(f"shortsforge: {exc}", file=sys.stderr)
+            print(f"shorts-finisher: {exc}", file=sys.stderr)
             return exc.exit_code
 
     # ------------------------------------------------------------------
     # Build filtergraph in temp dir (so ass= can use a relative filename)
     # ------------------------------------------------------------------
-    with tempfile.TemporaryDirectory(prefix="shortsforge_") as td:
+    with tempfile.TemporaryDirectory(prefix="shorts-finisher_") as td:
         tempdir = Path(td)
         ass_name = "subs.ass"
         if subs_used and words:
@@ -590,7 +590,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                 tempdir=tempdir,
             )
         except FatalError as exc:
-            print(f"shortsforge: {exc}", file=sys.stderr)
+            print(f"shorts-finisher: {exc}", file=sys.stderr)
             return exc.exit_code
 
     # ------------------------------------------------------------------
@@ -599,7 +599,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     try:
         out_info = probe(output_path, ffprobe)
     except FatalError as exc:
-        print(f"shortsforge: {exc}", file=sys.stderr)
+        print(f"shorts-finisher: {exc}", file=sys.stderr)
         return exc.exit_code
 
     output_lufs: Optional[float] = None
@@ -617,7 +617,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     try:
         extract_cover(ffmpeg, output_path, cover_path, out_info["duration"])
     except FatalError as exc:
-        print(f"shortsforge: {exc}", file=sys.stderr)
+        print(f"shorts-finisher: {exc}", file=sys.stderr)
         cover_str = "(failed)"
 
     # ------------------------------------------------------------------
@@ -646,7 +646,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         subs_line = subs_note if subs_note else "skipped"
 
     lines = [
-        "ShortsForge report",
+        "ShortsFinisher report",
         f"  input: {in_info['width']}x{in_info['height']}, "
         f"{in_info['duration']:.1f}s",
         f"  output: {out_info['width']}x{out_info['height']}, "

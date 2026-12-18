@@ -1,9 +1,9 @@
 ---
-name: shortsforge
+name: shorts-finisher
 description: Turn a raw AI-generated video into a publish-ready vertical Short in one command — 9:16 reframe, -14 LUFS loudness normalization, word-by-word karaoke captions, sharpen upscale, cover frame. Use when the user wants to finish, polish, or prepare a short video for YouTube Shorts / TikTok / Reels, add captions, fix quiet audio, or convert landscape AI video to vertical.
 ---
 
-# ShortsForge
+# ShortsFinisher
 
 One-command finishing for AI-generated short videos. Local, free, no API keys.
 Requires Python 3.10+ and ffmpeg (with libass).
@@ -19,7 +19,7 @@ Requires Python 3.10+ and ffmpeg (with libass).
 From this skill's directory:
 
 ```bash
-python3 shortsforge.py <input.mp4> [--srt <subs.srt>] [--fit crop|pad]
+python3 shorts-finisher.py <input.mp4> [--srt <subs.srt>] [--fit crop|pad]
 ```
 
 - If the user has an SRT, pass `--srt`. Word timings are split evenly across each cue.

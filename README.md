@@ -1,17 +1,17 @@
-# ShortsForge
+# ShortsFinisher
 
 **One command turns an AI-generated video into a publish-ready Short.**
 
-AI video tools (Kling, Seedance, HappyWan, Muse Video, Runway…) hand you a raw clip: landscape, quiet, soft 720p, no captions. ShortsForge does the finishing pass in one command — locally, free, no API keys.
+AI video tools (Kling, Seedance, HappyWan, Muse Video, Runway…) hand you a raw clip: landscape, quiet, soft 720p, no captions. ShortsFinisher does the finishing pass in one command — locally, free, no API keys.
 
 ![Before / after](assets/before-after.gif)
 
 ```bash
-python3 shortsforge.py my-clip.mp4 --srt my-clip.srt
+python3 shorts-finisher.py my-clip.mp4 --srt my-clip.srt
 ```
 
 ```
-ShortsForge report
+ShortsFinisher report
   input: 1280x720, 10.1s
   output: 1080x1920, 10.1s
   loudness: -28.4 LUFS -> -13.8 LUFS (target -14)
@@ -37,17 +37,17 @@ Every number in the report is measured, not promised: loudness is measured befor
 Requirements: Python 3.10+ and [ffmpeg](https://ffmpeg.org/download.html) (with libass — most builds include it).
 
 ```bash
-git clone https://github.com/Ratevoid/shortsforge
-cd shortsforge
-python3 shortsforge.py your-video.mp4
+git clone https://github.com/Ratevoid/shorts-finisher
+cd shorts-finisher
+python3 shorts-finisher.py your-video.mp4
 ```
 
 Optional, for automatic transcription (word-level timestamps, runs locally on CPU):
 
 ```bash
 pip install faster-whisper
-python3 shortsforge.py your-video.mp4          # transcribes + burns karaoke captions
-python3 shortsforge.py your-video.mp4 --model small --lang zh
+python3 shorts-finisher.py your-video.mp4          # transcribes + burns karaoke captions
+python3 shorts-finisher.py your-video.mp4 --model small --lang zh
 ```
 
 No faster-whisper? Pass any `.srt` with `--srt`, or `--no-subs` to skip captions. Everything else still runs.
@@ -55,7 +55,7 @@ No faster-whisper? Pass any `.srt` with `--srt`, or `--no-subs` to skip captions
 ## Usage
 
 ```
-shortsforge INPUT [-o OUTPUT] [--srt FILE] [--no-subs] [--fit crop|pad]
+shorts-finisher INPUT [-o OUTPUT] [--srt FILE] [--no-subs] [--fit crop|pad]
                   [--target-lufs -14] [--no-upscale] [--cover FILE]
                   [--model base] [--lang auto]
 ```
@@ -68,7 +68,7 @@ shortsforge INPUT [-o OUTPUT] [--srt FILE] [--no-subs] [--fit crop|pad]
 
 ## Use it from your AI agent
 
-ShortsForge ships an Agent Skill ([`SKILL.md`](SKILL.md)). Drop this repo into your Claude Code / Codex / compatible agent's skills folder and just say:
+ShortsFinisher ships an Agent Skill ([`SKILL.md`](SKILL.md)). Drop this repo into your Claude Code / Codex / compatible agent's skills folder and just say:
 
 > "Make this clip publish-ready" / "把这条视频做成能发的"
 
