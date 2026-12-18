@@ -1,0 +1,11 @@
+name: Feature request
+description: A caption style, platform preset, or new finishing step
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes: {label: What should it do, description: "Caption styles and platform presets (safe zones, LUFS targets) are the easiest first PRs — see CONTRIBUTING.md."}
+    validations: {required: true}
+  - type: textarea
+    id: why
+    attributes: {label: Why / example, description: "Link or describe a clip where this matters."}

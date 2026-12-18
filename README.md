@@ -2,6 +2,12 @@
 
 ### Your AI video is not publish-ready. This fixes that in one command.
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+[![ffmpeg](https://img.shields.io/badge/requires-ffmpeg-green.svg)](https://ffmpeg.org/)
+[![Release](https://img.shields.io/github/v/release/Ratevoid/shorts-finisher)](https://github.com/Ratevoid/shorts-finisher/releases)
+[![Stars](https://img.shields.io/github/stars/Ratevoid/shorts-finisher?style=social)](https://github.com/Ratevoid/shorts-finisher/stargazers)
+
 Kling / Seedance / HappyWan / Muse Video / Runway hand you a raw clip: landscape, quiet, soft 720p, no captions, no hook. **ShortsFinisher is the finishing pass** — locally, free, no API keys, every number measured.
 
 ![Before / after](assets/before-after.gif)
@@ -72,3 +78,7 @@ The agent runs the CLI and reports the measured numbers back.
 ## Contributing
 
 Caption styles and platform presets are the easiest first PRs — see [CONTRIBUTING.md](CONTRIBUTING.md). MIT licensed.
+
+---
+
+If it saved you an editing session, a ⭐ helps other AI-video creators find it. Before/after GIFs and caption-style ideas are welcome in [Discussions](https://github.com/Ratevoid/shorts-finisher/discussions).

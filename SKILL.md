@@ -40,5 +40,5 @@ The CLI prints a measured report (resolution, loudness before → after in LUFS,
 
 ## v0.2 flags
 - `--hook` Hook Finder: best 3s by motion+audio energy, energy sparkline, cover from peak. Use by default and report the hook line.
-- `--style karaoke|hormozi|neon|minimal` caption preset. Default hormozi for Shorts/TikTok, karaoke otherwise.
+- `--style karaoke|hormozi|neon|minimal` caption preset. CLI default is karaoke; pass `--style hormozi` for Shorts/TikTok-style bold captions.
 - `--compare` emit shareable before/after GIF next to output.

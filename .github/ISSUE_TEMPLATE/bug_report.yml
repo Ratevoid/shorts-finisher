@@ -1,0 +1,19 @@
+name: Bug report
+description: Something broke or the numbers look wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: {label: What happened, description: "Paste the full ShortsFinisher report output if you have it."}
+    validations: {required: true}
+  - type: input
+    id: cmd
+    attributes: {label: Command you ran, placeholder: "python3 shorts-finisher.py clip.mp4 --hook --compare"}
+    validations: {required: true}
+  - type: input
+    id: env
+    attributes: {label: Environment, placeholder: "macOS 15 / Ubuntu 24.04 / Windows 11, ffmpeg 7.x, Python 3.12"}
+    validations: {required: true}
+  - type: input
+    id: input
+    attributes: {label: Input clip, placeholder: "1280x720, 10s, from Kling / phone / screen recording"}
